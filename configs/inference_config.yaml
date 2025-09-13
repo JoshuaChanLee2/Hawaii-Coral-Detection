@@ -1,0 +1,85 @@
+# configs/inference_config.yaml
+# Real-time Coral Reef Monitoring System Configuration
+# Satellite imagery-based coral bleaching detection and monitoring
+
+# Google Maps API Configuration
+google_maps:
+  api_key: "YOUR_GOOGLE_MAPS_API_KEY"  # Replace with actual API key
+  daily_limit: 1000
+  request_interval: 0.1  # Request interval in seconds
+
+# Model Configuration
+models:
+  unet:
+    model_path: "models/checkpoints/unet_best.pth"
+    input_channels: 3
+    num_classes: 2
+    filters: [64, 128, 256, 512, 1024]
+    dropout: 0.2
+  
+  unet_plus_plus:
+    model_path: "models/checkpoints/unet_plus_plus_best.pth"
+    input_channels: 3
+    num_classes: 2
+    filters: [64, 128, 256, 512, 1024]
+    dropout: 0.2
+  
+  siamese_cnn:
+    model_path: "models/checkpoints/siamese_cnn_best.pth"
+    input_channels: 3
+    num_classes: 2
+    backbone: "resnet18"
+    dropout: 0.2
+    embedding_dim: 256
+  
+  cnn_regression:
+    model_path: "models/checkpoints/cnn_regression_best.pth"
+    input_channels: 3
+    num_classes: 1
+    backbone: "resnet18"
+    dropout: 0.2
+
+# Device Configuration
+device: "cuda"  # "cuda" or "cpu"
+
+# Cache Configuration
+cache:
+  directory: "data/satellite_cache"
+  enabled: true
+  max_size: "1GB"
+
+# Output Configuration
+output:
+  directory: "results/inference"
+  save_visualizations: true
+  save_raw_images: false
+  format: "json"
+
+# Monitoring Configuration
+monitoring:
+  coral_reef_areas:
+    - "Hanauma_Bay"
+    - "Waikiki"
+    - "Kaneohe_Bay"
+    - "Molokini_Crater"
+    - "Kealakekua_Bay"
+    - "Honaunau_Bay"
+    - "Kahaluu_Bay"
+    - "Two_Step"
+  
+  default_zoom: 18
+  default_size: [640, 640]
+  update_interval: 3600  # Update interval in seconds (1 hour)
+
+# Notification Configuration
+notifications:
+  enabled: true
+  health_threshold: 0.3  # Health score threshold
+  change_threshold: 0.5  # Change detection threshold
+  email:
+    enabled: false
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipients: []

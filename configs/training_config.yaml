@@ -1,0 +1,65 @@
+# configs/training_config.yaml
+# Training Configuration
+# Coral reef ecosystem management system
+
+# Data Configuration
+data:
+  dataset_name: "coral_reef_dataset"
+  data_dir: "data/"
+  train_split: 0.6
+  val_split: 0.2
+  test_split: 0.2
+  image_size: 512
+  batch_size: 8
+  num_workers: 4
+  preprocessing_mode: "full"  # baseline, sobel, full
+
+# Model Configuration
+model:
+  type: "unet"  # unet, unet_plus_plus, siamese_cnn, cnn_regression
+  input_channels: 3
+  num_classes: 2
+  filters: [64, 128, 256, 512, 1024]
+  dropout: 0.2
+  use_batch_norm: true
+  activation: "relu"
+
+# Training Configuration
+training:
+  epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  optimizer: "adam"  # adam, sgd, adamw
+  scheduler: "cosine"  # cosine, step, plateau
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 0.001
+
+# Loss Configuration
+loss:
+  type: "combined"  # cross_entropy, dice, focal, combined
+  weights:
+    cross_entropy: 0.5
+    dice: 0.5
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+
+# Evaluation Configuration
+evaluation:
+  metrics: ["iou", "f1_score", "precision", "recall", "dice"]
+  save_predictions: true
+  save_visualizations: true
+
+# Logging Configuration
+logging:
+  log_dir: "experiments/logs/"
+  save_checkpoints: true
+  checkpoint_interval: 10
+  tensorboard: true
+  wandb: false
+  wandb_project: "coral_reef_management"
+
+# Device Configuration
+device: "cuda"  # "cuda" or "cpu"
+mixed_precision: true
